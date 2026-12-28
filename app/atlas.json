@@ -1,0 +1,2431 @@
+[
+  {
+    "role": "c",
+    "title": "Customer overview",
+    "nodes": [
+      {
+        "id": "c-home",
+        "route": "home",
+        "title": "Home",
+        "x": 0,
+        "y": 0,
+        "from": null,
+        "label": "",
+        "map": false,
+        "more": [
+          "c-services",
+          "c-bookings",
+          "c-profile",
+          "c-addresses"
+        ]
+      },
+      {
+        "id": "c-services",
+        "route": "services",
+        "title": "Services",
+        "x": 1,
+        "y": 0,
+        "from": "c-home",
+        "label": "View all",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-bookings",
+        "route": "bookings",
+        "title": "My bookings",
+        "x": 2,
+        "y": 0,
+        "from": "c-services",
+        "label": "Bookings tab",
+        "map": false,
+        "more": [
+          "c-track"
+        ]
+      },
+      {
+        "id": "c-profile",
+        "route": "profile",
+        "title": "Profile",
+        "x": 3,
+        "y": 0,
+        "from": "c-bookings",
+        "label": "Profile tab",
+        "map": false,
+        "more": [
+          "c-support",
+          "c-privacy",
+          "c-welcome"
+        ]
+      },
+      {
+        "id": "c-notifications",
+        "route": "notifications",
+        "title": "Notifications",
+        "x": 0,
+        "y": 1,
+        "from": "c-home",
+        "label": "Bell",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-service",
+        "route": "service",
+        "title": "Service details",
+        "x": 1,
+        "y": 1,
+        "from": "c-services",
+        "label": "Emergency",
+        "map": false,
+        "more": [
+          "c-type"
+        ]
+      },
+      {
+        "id": "c-upcoming",
+        "route": "bookings",
+        "title": "Scheduled",
+        "x": 2,
+        "y": 1,
+        "from": "c-bookings",
+        "label": "Scheduled",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-settings",
+        "route": "settings",
+        "title": "Settings",
+        "x": 3,
+        "y": 1,
+        "from": "c-profile",
+        "label": "Settings",
+        "map": false,
+        "more": [
+          "c-language"
+        ]
+      },
+      {
+        "id": "c-read",
+        "route": "notifications",
+        "title": "Unread alerts",
+        "x": 0,
+        "y": 2,
+        "from": "c-notifications",
+        "label": "Unread",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-noMatches",
+        "route": "services",
+        "title": "No matching services",
+        "x": 1,
+        "y": 2,
+        "from": "c-services",
+        "label": "No results",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-past",
+        "route": "bookings",
+        "title": "Past bookings",
+        "x": 2,
+        "y": 2,
+        "from": "c-bookings",
+        "label": "Past",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-editProfile",
+        "route": "editProfile",
+        "title": "Edit profile",
+        "x": 3,
+        "y": 2,
+        "from": "c-profile",
+        "label": "Edit profile",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-noAlerts",
+        "route": "notifications",
+        "title": "No alerts",
+        "x": 0,
+        "y": 3,
+        "from": "c-read",
+        "label": "All read",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-noBookings",
+        "route": "bookings",
+        "title": "No bookings",
+        "x": 1,
+        "y": 3,
+        "from": "c-bookings",
+        "label": "Empty list",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-history",
+        "route": "history",
+        "title": "Booking history",
+        "x": 2,
+        "y": 3,
+        "from": "c-past",
+        "label": "View paid",
+        "map": false,
+        "more": [
+          "c-home"
+        ]
+      },
+      {
+        "id": "c-cancelled",
+        "route": "history",
+        "title": "Cancelled booking",
+        "x": 3,
+        "y": 3,
+        "from": "c-past",
+        "label": "Cancelled",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Sign up & sign in",
+    "nodes": [
+      {
+        "id": "c-splash",
+        "route": "splash",
+        "title": "Splash",
+        "x": 0,
+        "y": 0,
+        "from": null,
+        "label": "",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-welcome",
+        "route": "welcome",
+        "title": "Welcome",
+        "x": 1,
+        "y": 0,
+        "from": "c-splash",
+        "label": "Launch",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-language",
+        "route": "language",
+        "title": "Language",
+        "x": 2,
+        "y": 0,
+        "from": "c-welcome",
+        "label": "Get started",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-onboardingLocation",
+        "route": "onboardingLocation",
+        "title": "Choose location",
+        "x": 3,
+        "y": 0,
+        "from": "c-language",
+        "label": "Continue",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-register",
+        "route": "register",
+        "title": "Create account",
+        "x": 4,
+        "y": 0,
+        "from": "c-onboardingLocation",
+        "label": "Continue",
+        "map": false,
+        "more": [
+          "c-verify"
+        ]
+      },
+      {
+        "id": "c-verify",
+        "route": "verify",
+        "title": "Verification code",
+        "x": 5,
+        "y": 0,
+        "from": "c-register",
+        "label": "Register",
+        "map": false,
+        "more": [
+          "c-home"
+        ]
+      },
+      {
+        "id": "c-login",
+        "route": "login",
+        "title": "Sign in",
+        "x": 1,
+        "y": 1,
+        "from": "c-welcome",
+        "label": "Sign in",
+        "map": false,
+        "more": [
+          "c-home"
+        ]
+      },
+      {
+        "id": "c-recover",
+        "route": "recover",
+        "title": "Recover account",
+        "x": 2,
+        "y": 1,
+        "from": "c-login",
+        "label": "Forgot?",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-resetCode",
+        "route": "verify",
+        "title": "Recovery code",
+        "x": 3,
+        "y": 1,
+        "from": "c-recover",
+        "label": "Send code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-reset",
+        "route": "recover",
+        "title": "New password",
+        "x": 4,
+        "y": 1,
+        "from": "c-resetCode",
+        "label": "Verify",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-recovered",
+        "route": "login",
+        "title": "Password reset",
+        "x": 5,
+        "y": 1,
+        "from": "c-reset",
+        "label": "Save",
+        "map": false,
+        "more": [
+          "c-home"
+        ]
+      },
+      {
+        "id": "c-dial",
+        "route": "login",
+        "title": "Country picker",
+        "x": 0,
+        "y": 2,
+        "from": "c-login",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-invalid",
+        "route": "login",
+        "title": "Sign-in error",
+        "x": 1,
+        "y": 2,
+        "from": "c-login",
+        "label": "Invalid entry",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-arabic",
+        "route": "home",
+        "title": "Arabic home",
+        "x": 2,
+        "y": 2,
+        "from": "c-language",
+        "label": "Arabic",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-pin",
+        "route": "onboardingLocation",
+        "title": "Selected location",
+        "x": 3,
+        "y": 2,
+        "from": "c-onboardingLocation",
+        "label": "Drop pin",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-signupDial",
+        "route": "register",
+        "title": "Registration codes",
+        "x": 4,
+        "y": 2,
+        "from": "c-register",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-recoverDial",
+        "route": "recover",
+        "title": "Recovery codes",
+        "x": 5,
+        "y": 2,
+        "from": "c-recover",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Service catalog",
+    "nodes": [
+      {
+        "id": "c-pick",
+        "route": "services",
+        "title": "Choose a service",
+        "x": 0,
+        "y": 0,
+        "from": "c-home",
+        "label": "Get help",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-auto",
+        "route": "service",
+        "title": "Car lockout",
+        "x": 1,
+        "y": 0,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-smart",
+        "route": "service",
+        "title": "Lock installation",
+        "x": 2,
+        "y": 0,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-remote",
+        "route": "service",
+        "title": "Remote programming",
+        "x": 3,
+        "y": 0,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-key",
+        "route": "service",
+        "title": "Key duplication",
+        "x": 0,
+        "y": 1,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-supply",
+        "route": "service",
+        "title": "Lock supply",
+        "x": 1,
+        "y": 1,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-security",
+        "route": "service",
+        "title": "Security upgrade",
+        "x": 2,
+        "y": 1,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-safe",
+        "route": "service",
+        "title": "Safe opening",
+        "x": 3,
+        "y": 1,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-rekey",
+        "route": "service",
+        "title": "Lock rekeying",
+        "x": 4,
+        "y": 1,
+        "from": "c-pick",
+        "label": "Service",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-search",
+        "route": "services",
+        "title": "Search results",
+        "x": 0,
+        "y": 2,
+        "from": "c-pick",
+        "label": "Search",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-pickLater",
+        "route": "services",
+        "title": "Book for later",
+        "x": 1,
+        "y": 2,
+        "from": "c-home",
+        "label": "Schedule",
+        "map": false,
+        "more": [
+          "c-auto"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Booking request",
+    "nodes": [
+      {
+        "id": "c-type",
+        "route": "type",
+        "title": "Service timing",
+        "x": 0,
+        "y": 0,
+        "from": "c-service",
+        "label": "Book service",
+        "map": false,
+        "more": [
+          "c-later"
+        ]
+      },
+      {
+        "id": "c-location",
+        "route": "location",
+        "title": "Address sheet",
+        "x": 1,
+        "y": 0,
+        "from": "c-type",
+        "label": "Continue",
+        "map": true,
+        "more": [
+          "c-request"
+        ]
+      },
+      {
+        "id": "c-request",
+        "route": "request",
+        "title": "Request details",
+        "x": 2,
+        "y": 0,
+        "from": "c-location",
+        "label": "Confirm",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-vehicle",
+        "route": "vehicle",
+        "title": "Vehicle details",
+        "x": 3,
+        "y": 0,
+        "from": "c-request",
+        "label": "Vehicle",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-summary",
+        "route": "summary",
+        "title": "Review request",
+        "x": 4,
+        "y": 0,
+        "from": "c-vehicle",
+        "label": "Continue",
+        "map": false,
+        "more": [
+          "c-type",
+          "c-location",
+          "c-request",
+          "c-vehicle"
+        ]
+      },
+      {
+        "id": "c-later",
+        "route": "type",
+        "title": "Schedule later",
+        "x": 0,
+        "y": 1,
+        "from": "c-type",
+        "label": "Later",
+        "map": false,
+        "more": [
+          "c-location"
+        ]
+      },
+      {
+        "id": "c-collapsed",
+        "route": "location",
+        "title": "Map expanded",
+        "x": 1,
+        "y": 1,
+        "from": "c-location",
+        "label": "Hide sheet",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-attachment",
+        "route": "request",
+        "title": "Photo attached",
+        "x": 2,
+        "y": 1,
+        "from": "c-request",
+        "label": "Add photo",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-schedule",
+        "route": "schedule",
+        "title": "Date & time",
+        "x": 3,
+        "y": 1,
+        "from": "c-vehicle",
+        "label": "Schedule",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-scheduledSummary",
+        "route": "summary",
+        "title": "Scheduled summary",
+        "x": 4,
+        "y": 1,
+        "from": "c-schedule",
+        "label": "Confirm",
+        "map": false,
+        "more": [
+          "c-finding",
+          "c-schedule"
+        ]
+      },
+      {
+        "id": "c-addressMissing",
+        "route": "location",
+        "title": "Address required",
+        "x": 0,
+        "y": 2,
+        "from": "c-location",
+        "label": "Clear",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-mapError",
+        "route": "location",
+        "title": "Map unavailable",
+        "x": 1,
+        "y": 2,
+        "from": "c-location",
+        "label": "Offline",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-photoError",
+        "route": "request",
+        "title": "Photo error",
+        "x": 2,
+        "y": 2,
+        "from": "c-request",
+        "label": "Photo error",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-calendar",
+        "route": "schedule",
+        "title": "Selected date",
+        "x": 3,
+        "y": 2,
+        "from": "c-schedule",
+        "label": "Pick date",
+        "map": false,
+        "more": [
+          "c-scheduledSummary"
+        ]
+      },
+      {
+        "id": "c-regular",
+        "route": "summary",
+        "title": "Standard service",
+        "x": 4,
+        "y": 2,
+        "from": "c-request",
+        "label": "No vehicle",
+        "map": false,
+        "more": [
+          "c-finding"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Offers & tracking",
+    "nodes": [
+      {
+        "id": "c-finding",
+        "route": "finding",
+        "title": "Finding technicians",
+        "x": 0,
+        "y": 0,
+        "from": "c-summary",
+        "label": "Submit",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "c-offers",
+        "route": "offers",
+        "title": "Compare offers",
+        "x": 1,
+        "y": 0,
+        "from": "c-finding",
+        "label": "Results",
+        "map": false,
+        "more": [
+          "c-cancel"
+        ]
+      },
+      {
+        "id": "c-technician",
+        "route": "technician",
+        "title": "Technician profile",
+        "x": 2,
+        "y": 0,
+        "from": "c-offers",
+        "label": "View offer",
+        "map": false,
+        "more": [
+          "c-await"
+        ]
+      },
+      {
+        "id": "c-await",
+        "route": "await",
+        "title": "Await confirmation",
+        "x": 3,
+        "y": 0,
+        "from": "c-technician",
+        "label": "Select",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-track",
+        "route": "track",
+        "title": "Confirmed",
+        "x": 4,
+        "y": 0,
+        "from": "c-await",
+        "label": "Confirm",
+        "map": true,
+        "more": [
+          "c-chat",
+          "c-cancel"
+        ]
+      },
+      {
+        "id": "c-empty",
+        "route": "empty",
+        "title": "No offers",
+        "x": 0,
+        "y": 1,
+        "from": "c-finding",
+        "label": "No match",
+        "map": false,
+        "more": [
+          "c-finding"
+        ]
+      },
+      {
+        "id": "c-price",
+        "route": "offers",
+        "title": "Sort by price",
+        "x": 1,
+        "y": 1,
+        "from": "c-offers",
+        "label": "Price",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-cancel",
+        "route": "cancel",
+        "title": "Cancel booking",
+        "x": 2,
+        "y": 1,
+        "from": "c-await",
+        "label": "Cancel",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-details",
+        "route": "details",
+        "title": "Booking details",
+        "x": 3,
+        "y": 1,
+        "from": "c-track",
+        "label": "Details",
+        "map": true,
+        "more": [
+          "c-cancel"
+        ]
+      },
+      {
+        "id": "c-onWay",
+        "route": "track",
+        "title": "On the way",
+        "x": 4,
+        "y": 1,
+        "from": "c-track",
+        "label": "En route",
+        "map": true,
+        "more": [
+          "c-details",
+          "c-chat"
+        ]
+      },
+      {
+        "id": "c-noOffers",
+        "route": "offers",
+        "title": "Waiting for bids",
+        "x": 0,
+        "y": 2,
+        "from": "c-empty",
+        "label": "Retry",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-eta",
+        "route": "offers",
+        "title": "Sort by arrival",
+        "x": 1,
+        "y": 2,
+        "from": "c-offers",
+        "label": "ETA",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-reason",
+        "route": "cancel",
+        "title": "Cancellation reason",
+        "x": 2,
+        "y": 2,
+        "from": "c-cancel",
+        "label": "Reason",
+        "map": false,
+        "more": [
+          "c-cancelled"
+        ]
+      },
+      {
+        "id": "c-chat",
+        "route": "chat",
+        "title": "Chat with technician",
+        "x": 3,
+        "y": 2,
+        "from": "c-details",
+        "label": "Message",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-arrived",
+        "route": "track",
+        "title": "Technician arrived",
+        "x": 4,
+        "y": 2,
+        "from": "c-onWay",
+        "label": "Arrive",
+        "map": true,
+        "more": [
+          "c-details",
+          "c-chat"
+        ]
+      },
+      {
+        "id": "c-noVisit",
+        "route": "details",
+        "title": "No active booking",
+        "x": 2,
+        "y": 3,
+        "from": "c-details",
+        "label": "Unavailable",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-trackingDetail",
+        "route": "track",
+        "title": "Tracking details",
+        "x": 3,
+        "y": 3,
+        "from": "c-track",
+        "label": "Details tab",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-workDetail",
+        "route": "details",
+        "title": "Completed work",
+        "x": 4,
+        "y": 3,
+        "from": "c-arrived",
+        "label": "Work done",
+        "map": true,
+        "more": [
+          "c-completed"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Payment & review",
+    "nodes": [
+      {
+        "id": "c-completed",
+        "route": "completed",
+        "title": "Service completed",
+        "x": 0,
+        "y": 0,
+        "from": "c-arrived",
+        "label": "Finish",
+        "map": false,
+        "more": [
+          "c-topic"
+        ]
+      },
+      {
+        "id": "c-checkout",
+        "route": "checkout",
+        "title": "Checkout",
+        "x": 1,
+        "y": 0,
+        "from": "c-completed",
+        "label": "Pay",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-method",
+        "route": "method",
+        "title": "Payment method",
+        "x": 2,
+        "y": 0,
+        "from": "c-checkout",
+        "label": "Choose",
+        "map": false,
+        "more": [
+          "c-paymentIssue"
+        ]
+      },
+      {
+        "id": "c-result",
+        "route": "result",
+        "title": "Payment status",
+        "x": 3,
+        "y": 0,
+        "from": "c-method",
+        "label": "Confirm",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-receipt",
+        "route": "receipt",
+        "title": "Receipt",
+        "x": 4,
+        "y": 0,
+        "from": "c-result",
+        "label": "Receipt",
+        "map": false,
+        "more": [
+          "c-review"
+        ]
+      },
+      {
+        "id": "c-pastReceipt",
+        "route": "receipt",
+        "title": "Historical receipt",
+        "x": 0,
+        "y": 1,
+        "from": "c-history",
+        "label": "Receipt",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-paymentIssue",
+        "route": "paymentIssue",
+        "title": "Payment issue",
+        "x": 1,
+        "y": 1,
+        "from": "c-method",
+        "label": "Issue",
+        "map": false,
+        "more": [
+          "c-method"
+        ]
+      },
+      {
+        "id": "c-cash",
+        "route": "method",
+        "title": "Cash payment",
+        "x": 2,
+        "y": 1,
+        "from": "c-method",
+        "label": "Cash",
+        "map": false,
+        "more": [
+          "c-result"
+        ]
+      },
+      {
+        "id": "c-review",
+        "route": "review",
+        "title": "Rate service",
+        "x": 3,
+        "y": 1,
+        "from": "c-result",
+        "label": "Rate",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-rating",
+        "route": "review",
+        "title": "Feedback entered",
+        "x": 4,
+        "y": 1,
+        "from": "c-review",
+        "label": "Select stars",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-shareError",
+        "route": "receipt",
+        "title": "Receipt export error",
+        "x": 3,
+        "y": 2,
+        "from": "c-receipt",
+        "label": "Export error",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-thanks",
+        "route": "home",
+        "title": "Thank you",
+        "x": 4,
+        "y": 2,
+        "from": "c-rating",
+        "label": "Submit",
+        "map": false,
+        "more": [
+          "c-home"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Addresses & preferences",
+    "nodes": [
+      {
+        "id": "c-addresses",
+        "route": "addresses",
+        "title": "Saved addresses",
+        "x": 0,
+        "y": 0,
+        "from": "c-profile",
+        "label": "Addresses",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-addAddress",
+        "route": "addresses",
+        "title": "Add address",
+        "x": 1,
+        "y": 0,
+        "from": "c-addresses",
+        "label": "Add",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-editAddress",
+        "route": "addresses",
+        "title": "Edit address",
+        "x": 2,
+        "y": 0,
+        "from": "c-addresses",
+        "label": "Edit",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-permission",
+        "route": "permission",
+        "title": "Location access",
+        "x": 3,
+        "y": 0,
+        "from": "c-settings",
+        "label": "Location",
+        "map": false,
+        "more": [
+          "c-settings"
+        ]
+      },
+      {
+        "id": "c-noAddress",
+        "route": "addresses",
+        "title": "No saved addresses",
+        "x": 0,
+        "y": 1,
+        "from": "c-addresses",
+        "label": "Remove all",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-delete",
+        "route": "delete",
+        "title": "Account deletion",
+        "x": 1,
+        "y": 1,
+        "from": "c-settings",
+        "label": "Delete",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-deleted",
+        "route": "delete",
+        "title": "Request recorded",
+        "x": 2,
+        "y": 1,
+        "from": "c-delete",
+        "label": "Submit",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-offline",
+        "route": "offline",
+        "title": "Connection issue",
+        "x": 3,
+        "y": 1,
+        "from": "c-home",
+        "label": "Offline",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "c",
+    "title": "Help & policies",
+    "nodes": [
+      {
+        "id": "c-support",
+        "route": "support",
+        "title": "Help & support",
+        "x": 0,
+        "y": 0,
+        "from": "c-profile",
+        "label": "Help",
+        "map": false,
+        "more": [
+          "c-contact"
+        ]
+      },
+      {
+        "id": "c-topic",
+        "route": "support",
+        "title": "Booking help",
+        "x": 1,
+        "y": 0,
+        "from": "c-support",
+        "label": "Topic",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-contact",
+        "route": "support",
+        "title": "Contact support",
+        "x": 2,
+        "y": 0,
+        "from": "c-topic",
+        "label": "Contact",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-sent",
+        "route": "support",
+        "title": "Request recorded",
+        "x": 3,
+        "y": 0,
+        "from": "c-contact",
+        "label": "Send",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-helpEmpty",
+        "route": "support",
+        "title": "No results",
+        "x": 4,
+        "y": 0,
+        "from": "c-support",
+        "label": "Search",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-privacy",
+        "route": "privacy",
+        "title": "Privacy & terms",
+        "x": 0,
+        "y": 1,
+        "from": "c-settings",
+        "label": "Privacy",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-policy",
+        "route": "privacy",
+        "title": "Privacy policy",
+        "x": 1,
+        "y": 1,
+        "from": "c-privacy",
+        "label": "Privacy",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-terms",
+        "route": "privacy",
+        "title": "Terms of service",
+        "x": 2,
+        "y": 1,
+        "from": "c-privacy",
+        "label": "Terms",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-cancellation",
+        "route": "privacy",
+        "title": "Cancellation policy",
+        "x": 3,
+        "y": 1,
+        "from": "c-privacy",
+        "label": "Policy",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "c-payHelp",
+        "route": "support",
+        "title": "Payment help",
+        "x": 4,
+        "y": 1,
+        "from": "c-paymentIssue",
+        "label": "Support",
+        "map": false,
+        "more": [
+          "c-contact"
+        ]
+      },
+      {
+        "id": "c-safety",
+        "route": "support",
+        "title": "Account help",
+        "x": 0,
+        "y": 2,
+        "from": "c-support",
+        "label": "Safety",
+        "map": false,
+        "more": [
+          "c-contact"
+        ]
+      },
+      {
+        "id": "c-cancelHelp",
+        "route": "support",
+        "title": "Cancellation help",
+        "x": 1,
+        "y": 2,
+        "from": "c-support",
+        "label": "Cancel",
+        "map": false,
+        "more": [
+          "c-contact"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Technician overview",
+    "nodes": [
+      {
+        "id": "t-home",
+        "route": "home",
+        "title": "Dashboard",
+        "x": 0,
+        "y": 0,
+        "from": null,
+        "label": "",
+        "map": false,
+        "more": [
+          "t-jobs",
+          "t-bids",
+          "t-availability",
+          "t-activeJob",
+          "t-chat",
+          "t-profile",
+          "t-earnings"
+        ]
+      },
+      {
+        "id": "t-requests",
+        "route": "requests",
+        "title": "Job requests",
+        "x": 1,
+        "y": 0,
+        "from": "t-home",
+        "label": "Requests",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-jobs",
+        "route": "jobs",
+        "title": "My jobs",
+        "x": 2,
+        "y": 0,
+        "from": "t-requests",
+        "label": "Jobs tab",
+        "map": false,
+        "more": [
+          "t-activeJob"
+        ]
+      },
+      {
+        "id": "t-earnings",
+        "route": "earnings",
+        "title": "Earnings",
+        "x": 3,
+        "y": 0,
+        "from": "t-jobs",
+        "label": "Earnings",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-profile",
+        "route": "profile",
+        "title": "Profile",
+        "x": 4,
+        "y": 0,
+        "from": "t-earnings",
+        "label": "Profile",
+        "map": false,
+        "more": [
+          "t-welcome"
+        ]
+      },
+      {
+        "id": "t-closedJobs",
+        "route": "home",
+        "title": "Closed jobs",
+        "x": 0,
+        "y": 1,
+        "from": "t-home",
+        "label": "Closed",
+        "map": false,
+        "more": [
+          "t-history"
+        ]
+      },
+      {
+        "id": "t-scheduled",
+        "route": "requests",
+        "title": "Scheduled requests",
+        "x": 1,
+        "y": 1,
+        "from": "t-requests",
+        "label": "Scheduled",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-scheduledJobs",
+        "route": "jobs",
+        "title": "Scheduled jobs",
+        "x": 2,
+        "y": 1,
+        "from": "t-jobs",
+        "label": "Scheduled",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-pastJobs",
+        "route": "jobs",
+        "title": "Past jobs",
+        "x": 3,
+        "y": 1,
+        "from": "t-jobs",
+        "label": "Past",
+        "map": false,
+        "more": [
+          "t-historyPaid"
+        ]
+      },
+      {
+        "id": "t-settings",
+        "route": "settings",
+        "title": "Settings",
+        "x": 4,
+        "y": 1,
+        "from": "t-profile",
+        "label": "Settings",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-call",
+        "route": "home",
+        "title": "Call notice",
+        "x": 0,
+        "y": 2,
+        "from": "t-home",
+        "label": "Call",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-notifications",
+        "route": "notifications",
+        "title": "Notifications",
+        "x": 1,
+        "y": 2,
+        "from": "t-home",
+        "label": "Bell",
+        "map": false,
+        "more": [
+          "t-request"
+        ]
+      },
+      {
+        "id": "t-unread",
+        "route": "notifications",
+        "title": "Unread alerts",
+        "x": 2,
+        "y": 2,
+        "from": "t-notifications",
+        "label": "Unread",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-read",
+        "route": "notifications",
+        "title": "All caught up",
+        "x": 3,
+        "y": 2,
+        "from": "t-unread",
+        "label": "Read",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-editProfile",
+        "route": "editProfile",
+        "title": "Edit profile",
+        "x": 4,
+        "y": 2,
+        "from": "t-profile",
+        "label": "Edit",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Access & application",
+    "nodes": [
+      {
+        "id": "t-splash",
+        "route": "splash",
+        "title": "Splash",
+        "x": 0,
+        "y": 0,
+        "from": null,
+        "label": "",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-welcome",
+        "route": "welcome",
+        "title": "Welcome",
+        "x": 1,
+        "y": 0,
+        "from": "t-splash",
+        "label": "Launch",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-register",
+        "route": "register",
+        "title": "Create account",
+        "x": 2,
+        "y": 0,
+        "from": "t-welcome",
+        "label": "Get started",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-specializations",
+        "route": "specializations",
+        "title": "Choose skills",
+        "x": 3,
+        "y": 0,
+        "from": "t-register",
+        "label": "Continue",
+        "map": false,
+        "more": [
+          "t-verification"
+        ]
+      },
+      {
+        "id": "t-verification",
+        "route": "verification",
+        "title": "Application pending",
+        "x": 4,
+        "y": 0,
+        "from": "t-specializations",
+        "label": "Submit",
+        "map": false,
+        "more": [
+          "t-home",
+          "t-tickets"
+        ]
+      },
+      {
+        "id": "t-dial",
+        "route": "login",
+        "title": "Country picker",
+        "x": 0,
+        "y": 1,
+        "from": "t-login",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-login",
+        "route": "login",
+        "title": "Sign in",
+        "x": 1,
+        "y": 1,
+        "from": "t-welcome",
+        "label": "Sign in",
+        "map": false,
+        "more": [
+          "t-home"
+        ]
+      },
+      {
+        "id": "t-recover",
+        "route": "recover",
+        "title": "Password recovery",
+        "x": 2,
+        "y": 1,
+        "from": "t-login",
+        "label": "Forgot?",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-reset",
+        "route": "recover",
+        "title": "Verification & reset",
+        "x": 3,
+        "y": 1,
+        "from": "t-recover",
+        "label": "Send code",
+        "map": false,
+        "more": [
+          "t-login"
+        ]
+      },
+      {
+        "id": "t-arabic",
+        "route": "home",
+        "title": "Arabic dashboard",
+        "x": 4,
+        "y": 1,
+        "from": "t-language",
+        "label": "Arabic",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-signupDial",
+        "route": "register",
+        "title": "Registration codes",
+        "x": 0,
+        "y": 2,
+        "from": "t-register",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-invalid",
+        "route": "login",
+        "title": "Sign-in error",
+        "x": 1,
+        "y": 2,
+        "from": "t-login",
+        "label": "Invalid entry",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-recoverDial",
+        "route": "recover",
+        "title": "Recovery codes",
+        "x": 2,
+        "y": 2,
+        "from": "t-recover",
+        "label": "Dial code",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-empty",
+        "route": "empty",
+        "title": "Unavailable",
+        "x": 3,
+        "y": 2,
+        "from": "t-requests",
+        "label": "Empty",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-offline",
+        "route": "offline",
+        "title": "Connection issue",
+        "x": 4,
+        "y": 2,
+        "from": "t-navigation",
+        "label": "Offline",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Request & bidding",
+    "nodes": [
+      {
+        "id": "t-request",
+        "route": "request",
+        "title": "Request details",
+        "x": 0,
+        "y": 0,
+        "from": "t-requests",
+        "label": "Open",
+        "map": true,
+        "more": []
+      },
+      {
+        "id": "t-bid",
+        "route": "bid",
+        "title": "Submit offer",
+        "x": 1,
+        "y": 0,
+        "from": "t-request",
+        "label": "Bid",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-bids",
+        "route": "bids",
+        "title": "Pending bids",
+        "x": 2,
+        "y": 0,
+        "from": "t-bid",
+        "label": "Submit",
+        "map": false,
+        "more": [
+          "t-confirmation"
+        ]
+      },
+      {
+        "id": "t-accepted",
+        "route": "bids",
+        "title": "Accepted bids",
+        "x": 3,
+        "y": 0,
+        "from": "t-bids",
+        "label": "Accepted",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-confirmation",
+        "route": "confirmation",
+        "title": "Job confirmation",
+        "x": 4,
+        "y": 0,
+        "from": "t-accepted",
+        "label": "Review",
+        "map": false,
+        "more": [
+          "t-activeJob"
+        ]
+      },
+      {
+        "id": "t-scheduledRequest",
+        "route": "request",
+        "title": "Scheduled request",
+        "x": 0,
+        "y": 1,
+        "from": "t-scheduled",
+        "label": "Details",
+        "map": true,
+        "more": [
+          "t-bid"
+        ]
+      },
+      {
+        "id": "t-editBid",
+        "route": "bid",
+        "title": "Edit offer",
+        "x": 1,
+        "y": 1,
+        "from": "t-bids",
+        "label": "Edit",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-noBids",
+        "route": "bids",
+        "title": "No pending bids",
+        "x": 2,
+        "y": 1,
+        "from": "t-bids",
+        "label": "Empty",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-closed",
+        "route": "bids",
+        "title": "Closed bids",
+        "x": 3,
+        "y": 1,
+        "from": "t-confirmation",
+        "label": "Decline",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-booked",
+        "route": "bids",
+        "title": "Booked offer",
+        "x": 4,
+        "y": 1,
+        "from": "t-confirmation",
+        "label": "Confirm",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-paused",
+        "route": "requests",
+        "title": "Offline availability",
+        "x": 0,
+        "y": 2,
+        "from": "t-requests",
+        "label": "Pause",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-requestBid",
+        "route": "request",
+        "title": "Existing offer",
+        "x": 1,
+        "y": 2,
+        "from": "t-editBid",
+        "label": "Save",
+        "map": true,
+        "more": [
+          "t-editBid"
+        ]
+      },
+      {
+        "id": "t-unavailable",
+        "route": "request",
+        "title": "Missing request",
+        "x": 2,
+        "y": 2,
+        "from": "t-request",
+        "label": "Expired",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-declined",
+        "route": "confirmation",
+        "title": "Offer status",
+        "x": 3,
+        "y": 2,
+        "from": "t-confirmation",
+        "label": "Closed",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Active job & completion",
+    "nodes": [
+      {
+        "id": "t-activeJob",
+        "route": "activeJob",
+        "title": "Active job",
+        "x": 0,
+        "y": 0,
+        "from": "t-jobs",
+        "label": "Open job",
+        "map": true,
+        "more": [
+          "t-enRoute"
+        ]
+      },
+      {
+        "id": "t-status",
+        "route": "status",
+        "title": "Confirmed",
+        "x": 1,
+        "y": 0,
+        "from": "t-activeJob",
+        "label": "Status",
+        "map": false,
+        "more": [
+          "t-linked"
+        ]
+      },
+      {
+        "id": "t-enRoute",
+        "route": "status",
+        "title": "On the way",
+        "x": 2,
+        "y": 0,
+        "from": "t-status",
+        "label": "Start trip",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-arrived",
+        "route": "status",
+        "title": "Arrived",
+        "x": 3,
+        "y": 0,
+        "from": "t-enRoute",
+        "label": "Arrive",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-working",
+        "route": "status",
+        "title": "Work in progress",
+        "x": 4,
+        "y": 0,
+        "from": "t-arrived",
+        "label": "Start work",
+        "map": false,
+        "more": [
+          "t-completion"
+        ]
+      },
+      {
+        "id": "t-navigation",
+        "route": "navigation",
+        "title": "Navigation",
+        "x": 0,
+        "y": 1,
+        "from": "t-activeJob",
+        "label": "Navigate",
+        "map": true,
+        "more": [
+          "t-offline"
+        ]
+      },
+      {
+        "id": "t-chat",
+        "route": "chat",
+        "title": "Chat with customer",
+        "x": 1,
+        "y": 1,
+        "from": "t-activeJob",
+        "label": "Chat",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-history",
+        "route": "history",
+        "title": "Job history",
+        "x": 2,
+        "y": 1,
+        "from": "t-pastJobs",
+        "label": "History",
+        "map": false,
+        "more": [
+          "t-transaction"
+        ]
+      },
+      {
+        "id": "t-awaitingPayment",
+        "route": "awaitingPayment",
+        "title": "Awaiting payment",
+        "x": 3,
+        "y": 1,
+        "from": "t-completion",
+        "label": "Submit",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-completion",
+        "route": "completion",
+        "title": "Complete service",
+        "x": 4,
+        "y": 1,
+        "from": "t-working",
+        "label": "Complete",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-missingJob",
+        "route": "activeJob",
+        "title": "Job unavailable",
+        "x": 0,
+        "y": 2,
+        "from": "t-activeJob",
+        "label": "Missing",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-historyPaid",
+        "route": "history",
+        "title": "Payment confirmed",
+        "x": 1,
+        "y": 2,
+        "from": "t-paymentComplete",
+        "label": "History",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-cancelled",
+        "route": "history",
+        "title": "Cancelled job",
+        "x": 2,
+        "y": 2,
+        "from": "t-pastJobs",
+        "label": "Cancelled",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-paymentComplete",
+        "route": "paymentComplete",
+        "title": "Payment complete",
+        "x": 3,
+        "y": 2,
+        "from": "t-awaitingPayment",
+        "label": "Paid",
+        "map": false,
+        "more": [
+          "t-home"
+        ]
+      },
+      {
+        "id": "t-proofError",
+        "route": "completion",
+        "title": "Attachment error",
+        "x": 4,
+        "y": 2,
+        "from": "t-completion",
+        "label": "Upload error",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-workPhoto",
+        "route": "completion",
+        "title": "Completion photo",
+        "x": 0,
+        "y": 3,
+        "from": "t-completion",
+        "label": "Add photo",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-paymentMissing",
+        "route": "paymentComplete",
+        "title": "Payment unavailable",
+        "x": 1,
+        "y": 3,
+        "from": "t-paymentComplete",
+        "label": "No record",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Earnings & payments",
+    "nodes": [
+      {
+        "id": "t-month",
+        "route": "earnings",
+        "title": "Monthly earnings",
+        "x": 0,
+        "y": 0,
+        "from": "t-earnings",
+        "label": "Month",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-total",
+        "route": "earnings",
+        "title": "All earnings",
+        "x": 1,
+        "y": 0,
+        "from": "t-earnings",
+        "label": "All time",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-transactions",
+        "route": "transactions",
+        "title": "Transactions",
+        "x": 2,
+        "y": 0,
+        "from": "t-earnings",
+        "label": "History",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-transaction",
+        "route": "transaction",
+        "title": "Transaction details",
+        "x": 3,
+        "y": 0,
+        "from": "t-transactions",
+        "label": "View",
+        "map": false,
+        "more": [
+          "t-linked"
+        ]
+      },
+      {
+        "id": "t-cash",
+        "route": "transactions",
+        "title": "Cash transactions",
+        "x": 0,
+        "y": 1,
+        "from": "t-transactions",
+        "label": "Cash",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-online",
+        "route": "transactions",
+        "title": "Online transactions",
+        "x": 1,
+        "y": 1,
+        "from": "t-transactions",
+        "label": "Online",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-cashDetail",
+        "route": "transaction",
+        "title": "Cash details",
+        "x": 2,
+        "y": 1,
+        "from": "t-cash",
+        "label": "View",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-paymentIssue",
+        "route": "paymentIssue",
+        "title": "Payment status",
+        "x": 3,
+        "y": 1,
+        "from": "t-awaitingPayment",
+        "label": "Issue",
+        "map": false,
+        "more": [
+          "t-linked"
+        ]
+      },
+      {
+        "id": "t-missingTransaction",
+        "route": "transaction",
+        "title": "Transaction unavailable",
+        "x": 0,
+        "y": 2,
+        "from": "t-transaction",
+        "label": "Missing",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Profile & preferences",
+    "nodes": [
+      {
+        "id": "t-availability",
+        "route": "availability",
+        "title": "Availability",
+        "x": 0,
+        "y": 0,
+        "from": "t-profile",
+        "label": "Hours",
+        "map": false,
+        "more": [
+          "t-home"
+        ]
+      },
+      {
+        "id": "t-offlineHours",
+        "route": "availability",
+        "title": "Unavailable",
+        "x": 1,
+        "y": 0,
+        "from": "t-availability",
+        "label": "Pause",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-ratings",
+        "route": "ratings",
+        "title": "Ratings & reviews",
+        "x": 2,
+        "y": 0,
+        "from": "t-profile",
+        "label": "Ratings",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-skills",
+        "route": "specializations",
+        "title": "Edit skills",
+        "x": 3,
+        "y": 0,
+        "from": "t-profile",
+        "label": "Skills",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-language",
+        "route": "language",
+        "title": "Language",
+        "x": 0,
+        "y": 1,
+        "from": "t-settings",
+        "label": "Language",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-permission",
+        "route": "permission",
+        "title": "Location access",
+        "x": 1,
+        "y": 1,
+        "from": "t-settings",
+        "label": "Location",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-privacy",
+        "route": "privacy",
+        "title": "Privacy & terms",
+        "x": 2,
+        "y": 1,
+        "from": "t-settings",
+        "label": "Privacy",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-delete",
+        "route": "delete",
+        "title": "Account deletion",
+        "x": 3,
+        "y": 1,
+        "from": "t-settings",
+        "label": "Delete",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-deletion",
+        "route": "delete",
+        "title": "Request recorded",
+        "x": 4,
+        "y": 1,
+        "from": "t-delete",
+        "label": "Submit",
+        "map": false,
+        "more": []
+      }
+    ]
+  },
+  {
+    "role": "t",
+    "title": "Support tickets",
+    "nodes": [
+      {
+        "id": "t-tickets",
+        "route": "tickets",
+        "title": "Open tickets",
+        "x": 0,
+        "y": 0,
+        "from": "t-profile",
+        "label": "Support",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-createTicket",
+        "route": "createTicket",
+        "title": "Create ticket",
+        "x": 1,
+        "y": 0,
+        "from": "t-tickets",
+        "label": "Create",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
+      },
+      {
+        "id": "t-ticket",
+        "route": "ticket",
+        "title": "Ticket conversation",
+        "x": 2,
+        "y": 0,
+        "from": "t-tickets",
+        "label": "View",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-linked",
+        "route": "createTicket",
+        "title": "Report job issue",
+        "x": 3,
+        "y": 0,
+        "from": "t-transaction",
+        "label": "Report",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
+      },
+      {
+        "id": "t-resolved",
+        "route": "tickets",
+        "title": "Resolved tickets",
+        "x": 0,
+        "y": 1,
+        "from": "t-tickets",
+        "label": "Resolved",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-closedTicket",
+        "route": "ticket",
+        "title": "Resolved ticket",
+        "x": 1,
+        "y": 1,
+        "from": "t-resolved",
+        "label": "View",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-error",
+        "route": "createTicket",
+        "title": "Attachment error",
+        "x": 2,
+        "y": 1,
+        "from": "t-createTicket",
+        "label": "Upload error",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-noTickets",
+        "route": "tickets",
+        "title": "No tickets",
+        "x": 3,
+        "y": 1,
+        "from": "t-tickets",
+        "label": "Empty",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-ticketPhoto",
+        "route": "createTicket",
+        "title": "Ticket attachment",
+        "x": 0,
+        "y": 2,
+        "from": "t-createTicket",
+        "label": "Add photo",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-missingTicket",
+        "route": "ticket",
+        "title": "Ticket unavailable",
+        "x": 1,
+        "y": 2,
+        "from": "t-ticket",
+        "label": "Missing",
+        "map": false,
+        "more": []
+      }
+    ]
+  }
+]

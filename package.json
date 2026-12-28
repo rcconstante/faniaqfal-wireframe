@@ -1,0 +1,32 @@
+{
+  "name": "faniaqfal-wireframe",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "build": "next build",
+    "manifest": "node tools/manifest.cjs",
+    "capture": "node tools/render.cjs && node tools/manifest.cjs",
+    "typecheck": "tsc --noEmit",
+    "offline": "node tools/offline.cjs",
+    "check": "node tools/check.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "latest",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@expo/vector-icons": "15.0.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "latest",
+    "leaflet": "^1.9.4",
+    "playwright-core": "latest",
+    "react-native-web": "^0.21.0",
+    "sharp": "latest",
+    "typescript": "^5"
+  }
+}
