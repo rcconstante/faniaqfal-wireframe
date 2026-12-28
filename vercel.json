@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "rewrites": [
+    { "source": "/playground", "destination": "/" },
+    { "source": "/Fani-Aqfal.html", "destination": "/" }
+  ]
+}
