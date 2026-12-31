@@ -73,7 +73,10 @@ window.draw = (item, dark) => {
     scheduled: !!item.scheduled,
     appointment: '10:00',
     status: status || 'enRoute',
-    summary: 'Restored access and checked the lock.',
+    summary:
+      status === 'completed' || status === 'awaitingPayment'
+        ? 'Restored access and checked the lock.'
+        : undefined,
     payment: status === 'completed' ? { amount: 120, mode: 'demo' } : null,
   };
   const work = {

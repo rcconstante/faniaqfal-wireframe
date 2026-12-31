@@ -43,6 +43,11 @@ async function build() {
             ({ path: p }) => {
               let code = fs
                 .readFileSync(p, 'utf8')
+                // Technician navigation groups the stack and transition in one state object.
+                .replace(
+                  "stack: [view('splash')], motion:",
+                  'stack: window.cfg.state.stack, motion:',
+                )
                 .replace(
                   /const \[(\w+), (\w+)\] = useState\((.*)\);/g,
                   (_, key, set, init) =>
@@ -72,10 +77,7 @@ async function build() {
                   'const reviewRequired = booking?',
                   "const reviewRequired = window.cfg.route !== 'home' && booking?",
                 )
-                .replace(
-                  'const tab = stack[0].name;',
-                  'const tab = window.cfg.route;',
-                )
+
                 .replace(
                   'useState(window.cfg.state.showReviewThanks ?? (false))',
                   'useState(!!window.cfg.thanks)',
@@ -184,6 +186,31 @@ async function main() {
       'Unmapped:',
       missing.join(','),
     );
+
+    if (process.env.SMOKE) {
+      for (const dark of [false, true]) {
+        for (const [role, tabs] of Object.entries({
+          c: ['Services', 'Bookings', 'Profile', 'Home'],
+          t: ['Requests', 'Jobs', 'Earnings', 'Profile', 'Home'],
+        })) {
+          const home = all.find((n) => n.id === role + '-home');
+          await page.evaluate(
+            ([node, theme]) => window.draw(node, theme),
+            [home, dark],
+          );
+          for (const name of tabs) {
+            const selector = '[role="tab"][aria-label="' + name + '"]';
+            await page.locator(selector).click({ timeout: 4000 });
+            await page
+              .locator(selector + '[aria-selected="true"]')
+              .waitFor({ timeout: 4000 });
+          }
+          if (errors.length) throw Error(errors.join(','));
+          console.log(role, dark ? 'dark' : 'light', 'navigation passed');
+        }
+      }
+      return;
+    }
     for (const dark of [false, true]) {
       if (process.env.SAMPLE && dark) break;
       const folder = 'public/frames/' + (dark ? 'dark' : 'light');
@@ -221,6 +248,28 @@ async function main() {
               .querySelectorAll('.leaflet-tile-pane')
               .forEach((el) => (el.style.opacity = '0'));
           });
+        const expected = {
+          't-requests': ['My bids', 'On demand', 'FA-1054'],
+          't-scheduled': ['My bids', 'FA-1051', '10:00'],
+          't-earnings': [
+            'SAR 272',
+            'Payment breakdown',
+            'Jobs by service area',
+            'Recent transactions',
+          ],
+          't-total': ['SAR 544', 'As Sulaymaniyah'],
+          't-month': ['SAR 340', 'Recent transactions'],
+          't-bids': ['My bids', 'Edit offer'],
+        };
+        for (const label of expected[node.id] || [])
+          if (!text.includes(label)) throw Error(node.id + ' missing ' + label);
+        if (node.route === 'createTicket' && node.params?.job) {
+          const job = await page
+            .locator('input, textarea')
+            .evaluateAll((fields) => fields.map((f) => f.value));
+          if (!job.includes(node.params.job))
+            throw Error(node.id + ' missing job reference ' + node.params.job);
+        }
         if (text.includes('Sample map')) throw Error('Unexpected sample map');
         if (!dark) fs.writeFileSync(dir + '/' + node.id + '.txt', text);
         if (!text.trim() && node.route !== 'splash')
@@ -243,6 +292,20 @@ async function main() {
           };
         });
         const file = folder + '/' + node.id + '.webp';
+        // Floating tabs belong at the end of a stitched capture, never over a row.
+        const floating =
+          overflow &&
+          overflow.top >= 0 &&
+          overflow.top + overflow.h <= 810 &&
+          (await page.evaluate(() => {
+            const tabs = [
+              ...document.querySelectorAll('[role="tablist"]'),
+            ].find((el) => getComputedStyle(el).position === 'absolute');
+            if (!tabs) return false;
+            tabs.style.visibility = 'hidden';
+            window.floatingTabs = tabs;
+            return true;
+          }));
         const buffer = await page.screenshot({ animations: 'disabled' });
         if (!overflow || overflow.top < 0 || overflow.top + overflow.h > 810) {
           await sharp(buffer).webp({ quality: 86 }).toFile(file);
@@ -254,17 +317,24 @@ async function main() {
             .extract({ left: 0, top: y * 2, width: 780, height: height * 2 })
             .png()
             .toBuffer();
+        const first = floating ? Math.min(h, total - 116) : h;
         const parts = [
-          { input: await strip(buffer, 0, top + h), top: 0, left: 0 },
+          { input: await strip(buffer, 0, top + first), top: 0, left: 0 },
         ];
-        let done = h;
+        let done = first;
         while (done < total) {
           const offset = await page.evaluate((pos) => {
             const el = window.scroller;
             el.scrollTop = pos;
             return Math.round(el.scrollTop);
           }, done);
-          const size = Math.min(total - done, h);
+          const left = total - done;
+          const size =
+            floating && left > h ? Math.min(h, left - 116) : Math.min(left, h);
+          if (floating && size === left)
+            await page.evaluate(() => {
+              window.floatingTabs.style.visibility = '';
+            });
           if (offset + h < done + size) throw Error('Scroll failed ' + node.id);
           await page.waitForTimeout(45);
           const next = await page.screenshot({ animations: 'disabled' });

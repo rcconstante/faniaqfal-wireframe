@@ -95,7 +95,7 @@ async function test() {
           }).length;
         });
         assert.equal(collisions, 0, board.title);
-        if ([1, 3, 8, 11].includes(i)) await snap('flow' + i);
+        if ([1, 3, 8, 11, 12].includes(i)) await snap('flow' + i);
       }
       await button('All screens').click();
       assert.equal(
@@ -117,6 +117,37 @@ async function test() {
     await button('Next screen').click();
     assert.equal(await page.locator('dialog h2').innerText(), 'Services');
     await button('Close').click();
+    await page.setViewportSize({ width: 1440, height: 920 });
+    async function follow(id, titles) {
+      await page.evaluate((key) => {
+        location.hash = key;
+      }, id);
+      for (const title of titles) {
+        await page
+          .locator('.paths')
+          .getByRole('button', { name: title, exact: true })
+          .click();
+        assert.equal(await page.locator('dialog h2').innerText(), title);
+      }
+      await button('Close').click();
+    }
+    await follow('t-paymentIssue', ['Active job issue']);
+    await follow('t-requests', ['Pending bids']);
+    await follow('t-earnings', [
+      'Cash transactions',
+      'Cash details',
+      'Cash payment issue',
+    ]);
+    await follow('t-month', [
+      'Online transactions',
+      'Key duplication payment',
+      'Key payment issue',
+    ]);
+    await follow('t-total', [
+      'Transactions',
+      'Safe opening payment',
+      'Safe payment issue',
+    ]);
     const count = await page.evaluate(async () => {
       const images = Object.values(window.embedded);
       for (let i = 0; i < images.length; i += 6) {

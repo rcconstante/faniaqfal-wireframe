@@ -1382,7 +1382,10 @@
         "from": "t-home",
         "label": "Requests",
         "map": false,
-        "more": []
+        "more": [
+          "t-bids",
+          "t-keyRequest"
+        ]
       },
       {
         "id": "t-jobs",
@@ -1406,7 +1409,12 @@
         "from": "t-jobs",
         "label": "Earnings",
         "map": false,
-        "more": []
+        "more": [
+          "t-cash",
+          "t-online",
+          "t-transaction",
+          "t-cashDetail"
+        ]
       },
       {
         "id": "t-profile",
@@ -1443,7 +1451,9 @@
         "from": "t-requests",
         "label": "Scheduled",
         "map": false,
-        "more": []
+        "more": [
+          "t-bids"
+        ]
       },
       {
         "id": "t-scheduledJobs",
@@ -1534,6 +1544,28 @@
         "y": 2,
         "from": "t-profile",
         "label": "Edit",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-noScheduled",
+        "route": "jobs",
+        "title": "No scheduled jobs",
+        "x": 0,
+        "y": 3,
+        "from": "t-scheduledJobs",
+        "label": "Empty",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-noActive",
+        "route": "jobs",
+        "title": "No active jobs",
+        "x": 1,
+        "y": 3,
+        "from": "t-jobs",
+        "label": "Empty",
         "map": false,
         "more": []
       }
@@ -1779,6 +1811,8 @@
         "label": "Review",
         "map": false,
         "more": [
+          "t-jobs",
+          "t-requests",
           "t-activeJob"
         ]
       },
@@ -1848,7 +1882,10 @@
         "from": "t-requests",
         "label": "Pause",
         "map": false,
-        "more": []
+        "more": [
+          "t-bids",
+          "t-scheduled"
+        ]
       },
       {
         "id": "t-requestBid",
@@ -1884,6 +1921,41 @@
         "label": "Closed",
         "map": false,
         "more": []
+      },
+      {
+        "id": "t-keyRequest",
+        "route": "request",
+        "title": "Key duplication request",
+        "x": 0,
+        "y": 3,
+        "from": "t-requests",
+        "label": "FA-1054",
+        "map": true,
+        "more": [
+          "t-bid"
+        ]
+      },
+      {
+        "id": "t-noAccepted",
+        "route": "bids",
+        "title": "No accepted bids",
+        "x": 1,
+        "y": 3,
+        "from": "t-accepted",
+        "label": "Empty",
+        "map": false,
+        "more": []
+      },
+      {
+        "id": "t-noClosed",
+        "route": "bids",
+        "title": "No closed bids",
+        "x": 2,
+        "y": 3,
+        "from": "t-closed",
+        "label": "Empty",
+        "map": false,
+        "more": []
       }
     ]
   },
@@ -1913,9 +1985,7 @@
         "from": "t-activeJob",
         "label": "Status",
         "map": false,
-        "more": [
-          "t-linked"
-        ]
+        "more": []
       },
       {
         "id": "t-enRoute",
@@ -2105,7 +2175,14 @@
         "from": "t-earnings",
         "label": "Month",
         "map": false,
-        "more": []
+        "more": [
+          "t-cash",
+          "t-online",
+          "t-transactions",
+          "t-transaction",
+          "t-cashDetail",
+          "t-keyDetail"
+        ]
       },
       {
         "id": "t-total",
@@ -2116,7 +2193,14 @@
         "from": "t-earnings",
         "label": "All time",
         "map": false,
-        "more": []
+        "more": [
+          "t-cash",
+          "t-online",
+          "t-transactions",
+          "t-transaction",
+          "t-cashDetail",
+          "t-keyDetail"
+        ]
       },
       {
         "id": "t-transactions",
@@ -2125,9 +2209,13 @@
         "x": 2,
         "y": 0,
         "from": "t-earnings",
-        "label": "History",
+        "label": "View all",
         "map": false,
-        "more": []
+        "more": [
+          "t-cashDetail",
+          "t-keyDetail",
+          "t-safeDetail"
+        ]
       },
       {
         "id": "t-transaction",
@@ -2162,7 +2250,9 @@
         "from": "t-transactions",
         "label": "Online",
         "map": false,
-        "more": []
+        "more": [
+          "t-transaction"
+        ]
       },
       {
         "id": "t-cashDetail",
@@ -2173,7 +2263,9 @@
         "from": "t-cash",
         "label": "View",
         "map": false,
-        "more": []
+        "more": [
+          "t-cashReport"
+        ]
       },
       {
         "id": "t-paymentIssue",
@@ -2185,7 +2277,7 @@
         "label": "Issue",
         "map": false,
         "more": [
-          "t-linked"
+          "t-jobReport"
         ]
       },
       {
@@ -2198,6 +2290,32 @@
         "label": "Missing",
         "map": false,
         "more": []
+      },
+      {
+        "id": "t-keyDetail",
+        "route": "transaction",
+        "title": "Key duplication payment",
+        "x": 1,
+        "y": 2,
+        "from": "t-online",
+        "label": "FA-1027",
+        "map": false,
+        "more": [
+          "t-keyReport"
+        ]
+      },
+      {
+        "id": "t-safeDetail",
+        "route": "transaction",
+        "title": "Safe opening payment",
+        "x": 2,
+        "y": 2,
+        "from": "t-online",
+        "label": "FA-1004",
+        "map": false,
+        "more": [
+          "t-safeReport"
+        ]
       }
     ]
   },
@@ -2425,6 +2543,58 @@
         "label": "Missing",
         "map": false,
         "more": []
+      },
+      {
+        "id": "t-cashReport",
+        "route": "createTicket",
+        "title": "Cash payment issue",
+        "x": 2,
+        "y": 2,
+        "from": "t-cashDetail",
+        "label": "FA-1031",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
+      },
+      {
+        "id": "t-keyReport",
+        "route": "createTicket",
+        "title": "Key payment issue",
+        "x": 3,
+        "y": 2,
+        "from": "t-keyDetail",
+        "label": "FA-1027",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
+      },
+      {
+        "id": "t-safeReport",
+        "route": "createTicket",
+        "title": "Safe payment issue",
+        "x": 4,
+        "y": 2,
+        "from": "t-safeDetail",
+        "label": "FA-1004",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
+      },
+      {
+        "id": "t-jobReport",
+        "route": "createTicket",
+        "title": "Active job issue",
+        "x": 5,
+        "y": 2,
+        "from": "t-status",
+        "label": "FA-1046",
+        "map": false,
+        "more": [
+          "t-ticket"
+        ]
       }
     ]
   }

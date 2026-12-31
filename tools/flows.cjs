@@ -724,7 +724,7 @@ flow(
       'All time',
       st({ period: 'All time' }),
     ],
-    ['transactions:Transactions', 'earnings', 'History'],
+    ['transactions:Transactions', 'earnings', 'View all'],
     [
       'transaction:Transaction details',
       'transactions',
@@ -737,13 +737,13 @@ flow(
       'cash:Cash transactions:transactions',
       'transactions',
       'Cash',
-      st({ method: 'cash' }),
+      param({ method: 'cash' }),
     ],
     [
       'online:Online transactions:transactions',
       'transactions',
       'Online',
-      st({ method: 'online' }),
+      param({ method: 'online' }),
     ],
     [
       'cashDetail:Cash details:transaction',
@@ -820,7 +820,7 @@ flow(
     ['noTickets:No tickets:tickets', 'tickets', 'Empty', st({ tickets: [] })],
   ],
 );
-function extra(id, title, route, parent, label, options) {
+function extra(id, title, route, parent, label, options, source = parent) {
   const board = boards.find((b) => b.nodes.some((n) => n.id === 't-' + parent));
   const y =
     1 +
@@ -836,7 +836,7 @@ function extra(id, title, route, parent, label, options) {
     x,
     y,
     extra: true,
-    from: 't-' + parent,
+    from: 't-' + source,
     label,
     ...options,
   });
@@ -880,5 +880,98 @@ extra(
   'transaction',
   'Missing',
   param({ id: 'old' }),
+);
+extra(
+  'keyDetail',
+  'Key duplication payment',
+  'transaction',
+  'online',
+  'FA-1027',
+  param({ id: 'FA-1027' }),
+);
+extra(
+  'safeDetail',
+  'Safe opening payment',
+  'transaction',
+  'online',
+  'FA-1004',
+  param({ id: 'FA-1004' }),
+);
+extra(
+  'keyRequest',
+  'Key duplication request',
+  'request',
+  'request',
+  'FA-1054',
+  param({ id: 'FA-1054' }),
+  'requests',
+);
+extra(
+  'noAccepted',
+  'No accepted bids',
+  'bids',
+  'accepted',
+  'Empty',
+  st({ filter: 'accepted' }),
+);
+extra(
+  'noClosed',
+  'No closed bids',
+  'bids',
+  'closed',
+  'Empty',
+  st({ filter: 'closed' }),
+);
+extra(
+  'noScheduled',
+  'No scheduled jobs',
+  'jobs',
+  'scheduledJobs',
+  'Empty',
+  st({ filter: 'scheduled' }),
+);
+extra(
+  'noActive',
+  'No active jobs',
+  'jobs',
+  'jobs',
+  'Empty',
+  stage('completed'),
+);
+extra(
+  'cashReport',
+  'Cash payment issue',
+  'createTicket',
+  'linked',
+  'FA-1031',
+  param({ job: 'FA-1031' }),
+  'cashDetail',
+);
+extra(
+  'keyReport',
+  'Key payment issue',
+  'createTicket',
+  'linked',
+  'FA-1027',
+  param({ job: 'FA-1027' }),
+  'keyDetail',
+);
+extra(
+  'safeReport',
+  'Safe payment issue',
+  'createTicket',
+  'linked',
+  'FA-1004',
+  param({ job: 'FA-1004' }),
+  'safeDetail',
+);
+extra(
+  'jobReport',
+  'Active job issue',
+  'createTicket',
+  'linked',
+  'FA-1046',
+  param({ job: 'FA-1046' }),
+  'status',
 );
 module.exports = boards;
